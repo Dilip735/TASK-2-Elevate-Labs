@@ -1,0 +1,52 @@
+CHECKING PHISHING MAIL FOR SPOOFING
+
+1. Check the Display Name vs. Email Address
+   Spoofed emails often use familiar display names (like "Amazon Support") with suspicious addresses.
+
+example : From: Amazon Support <support@amaz0n-security.com>
+
+
+2. Inspect Full Email Headers
+   To do this:
+
+In Gmail: Click the 3 dots > “Show original”
+
+In Outlook: File > Properties > “Internet headers”
+
+In Yahoo: More > “View raw message”
+
+| Field                  | What to Check                                        |
+| ---------------------- | ---------------------------------------------------- |
+| `Return-Path:`         | Should match the sender's domain                     |
+| `Received:`            | Check if the IP address or server matches the domain |
+| `Reply-To:`            | If it's different from `From:`, it’s suspicious      |
+| `SPF`, `DKIM`, `DMARC` | These authentication methods help verify the sender  |
+
+
+3. Check SPF, DKIM, and DMARC Results
+ These are anti-spoofing technologies.
+
+ In the email headers, find:
+ Authentication-Results: example.com;
+   spf=pass ...
+   dkim=pass ...
+   dmarc=pass ...
+
+4.  Use Online Email Header Analyzers
+     Paste the raw header into tools like:
+
+     MxToolbox Email Header Analyzer
+
+     Google Admin Toolbox – Messageheader
+ 
+     They'll show sender IP, authentication results, and mail path.
+
+example: From: PayPal <support@secure-paypall.com>
+         Reply-To: scammer@malicious.com
+         Return-Path: <scammer@hackedserver.ru>
+         Received: from unknownhost.com (123.45.67.89)
+         SPF: fail
+         DKIM: none
+         DMARC: fail
+
+

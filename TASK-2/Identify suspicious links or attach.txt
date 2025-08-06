@@ -1,0 +1,23 @@
+Identify suspicious links or attachments
+
+
+    Please click the link below to verify your account details immediately:
+    http://fakebank-verification.com/login
+
+
+Search Threatening language
+
+    We have noticed unusual activity in your account and need you to verify your information to avoid suspension.
+
+    Failure to verify within 24 hours will result in temporary suspension of your account.
+
+
+Search Mismatched URL
+
+   http://fakebank-verification.com/login
+
+verify presence of spelling or grammar errors
+
+    Sincerely,  
+    Online Banking Support Team
+
